@@ -4,26 +4,53 @@
 
 ## Featured projects
 
-### 1. Inventory Automation with Document AI
-[![demo](assets/inventory.gif)](https://youtu.be/XXXX)
-
-**Problem:** Delivery notes and invoices typed into inventory by hand; paid units could not be reconciled.
-**Solution:** OCR + LLM pipeline with a validation layer before anything reaches the database.
-**Result:** 300+ documents/month · ~40 h saved · ~€80k/quarter reconciled.
-**Stack:** Python · FastAPI · PostgreSQL · OpenCV · Gemini · Docker
-
-▶️ [Watch the demo](https://youtu.be/XXXX)
+<table>
+<tr>
+<td width="50%"><a href="#1-rag-chatbot-for-legal-documents"><img src="assets/rag-product.png" alt="RAG chatbot"></a></td>
+<td width="50%"><a href="#2-multi-agent-system-on-google-cloud"><img src="assets/agents-phone.png" alt="Multi-agent system"></a></td>
+</tr>
+</table>
 
 ---
 
-### 2. ...same format...
+## 1. RAG Chatbot for Legal Documents
+
+<table>
+<tr>
+<td width="50%"><a href="https://youtu.be/ibiFNUdPnNs"><img src="assets/rag-product.png" alt="Product demo"></a><br><b>▶ Product demo</b> — what the user sees</td><td width="50%"><a href="https://youtu.be/fxcDE0PeZh0"><img src="assets/rag-architecture.png" alt="Architecture review"></a><br><b>▶ Architecture review</b> — for technical viewers</td>
+</tr>
+</table>
+
+**Problem:** A 600-page corpus of 15 European and Spanish data-protection documents (GDPR, LOPDGDD, AEPD guidance). Private clinics need precise  answers that reference real offical documents to get legal guidance regarding data protection regulation compliance.
+
+**Solution:** A RAG pipeline that cleans and chunks the documents, embeds them with Qwen3-Embedding (1024 dimensions) and stores them in LanceDB. It retrieves the relevant passages for each question, and the LLM answers only from those passages, with clickable references to the original source.
+
+**Engineering highlights:**
+- Evaluation set to measure each retrieval change, one change at a time
+- Every answer combines AEPD guidance with the supporting law articles
+
+**Stack:** Python · LanceDB · Qwen3-Embedding · Mistral / Gemini API · React · TypeScript · Docker
 
 ---
 
-## Other work
-- **Beehive anomaly detection (LSTM)** — time-series ML · [repo](URL)
-- **NLP topic discovery** — SBERT, UMAP, HDBSCAN vs TF-IDF/LSA · [repo](URL)
-- **Relational DB design** — 21-table MySQL schema with dynamic pricing · [repo](URL)
+## 2. Multi-Agent System on Google Cloud
 
-## Tech stack
-Python · SQL · Java · TypeScript · React · FastAPI · PostgreSQL · MySQL · Docker · Git · AWS · Google Cloud
+<a href="https://youtu.be/vVzuVpTKBU4"><img src="assets/agents-phone.png" alt="Multi-agent system demo" width="70%"></a>
+
+**Problem:** Users report incidents in four internal business systems. Diagnosing them meant digging through code and databases by hand.
+
+**Solution:** Claude Code agents running on a Google Cloud VM. They have access to the systems' codebase and query the business databases to triage and diagnose incidents. The whole thing is operated from a phone over a private Tailscale network, with no public port.
+
+**Engineering highlights:**
+- **Read-only safety hook:** agents can query production databases but can never write to them
+- Private network access only (Tailscale VPN); the VM is started and stopped on demand to control cost
+- Agent code versioned in a private GitHub repo
+- Also built at work: a multi-agent pipeline (analyst → executor → reviewer) that ports modules between systems
+
+**Stack:** Python · Node.js · SQL · Claude Code · Google Cloud Compute Engine · Tailscale
+
+<details>
+<summary>Architecture diagram</summary>
+
+<img src="assets/agents-architecture.png" alt="Architecture">
+</details>
