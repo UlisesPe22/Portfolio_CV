@@ -138,7 +138,7 @@ Upload a photo or scan, and get back a digital copy that preserves the original 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="YOUTUBE_LINK_HERE"><img src="assets/ds-anomaly-detection.png" alt="Anomaly detection feature engineering video"></a>
+<a href="https://youtu.be/Sk4ChpqmHZs"><img src="assets/ds-anomaly-detection.png" alt="Anomaly detection feature engineering video"></a>
 <br><b>▶ Feature engineering walkthrough</b><br><sub>From raw sensor data to the model's input</sub>
 </td>
 <td width="50%" valign="top">
