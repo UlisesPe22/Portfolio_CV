@@ -135,7 +135,52 @@ Upload a photo or scan, and get back a digital copy that preserves the original 
 
 ## 5. Data Science
 
-🚧 *Video demos coming soon.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/UlisesPe22/Anomaly_Detection_System_LSTM_Model"><img src="https://raw.githubusercontent.com/UlisesPe22/Anomaly_Detection_System_LSTM_Model/main/assets_readme/dashboard_anomaly_detection_app.gif" alt="Live beehive anomaly detection dashboard"></a>
+<br><b>→ View code on GitHub</b><br><sub>Live dashboard fed by a simulated sensor stream</sub>
+</td>
+<td width="50%" valign="top">
+<b>Problem:</b> A hive whose queen is missing or rejected collapses fast, and from the outside nothing looks wrong until it's too late. Beekeepers can't open every hive every day.
+<br><br>
+<b>Solution:</b> An LSTM model reads temperature, humidity and pressure from an IoT sensor (BME280) and flags the hive as healthy or at risk, served live on a web dashboard.
+<ul>
+<li><b>EDA:</b> PCA to pick the sensor readings that actually separate the two states</li>
+<li><b>Feature engineering:</b> MinMax scaling plus 3 drift features (Euclidean distance to the reading 3, 5 and 10 steps back)</li>
+<li><b>Model:</b> supervised LSTM on 10-step sliding windows</li>
+<li><b>Serving:</b> Flask API with a rolling in-memory buffer that builds each window and runs inference in real time</li>
+</ul>
+</td>
+</tr>
+</table>
 
-- **Time-series anomaly detection:** LSTM model detecting anomalies in beehive sensor data
-- **NLP topic discovery:** SBERT + UMAP + HDBSCAN compared with TF-IDF + LSA + K-Means on a civic-complaints dataset
+### Time-series anomaly detection: queenless beehives
+**Result:** on a held-out test hive, the model catches **92% of anomalies with 97% precision** (F1 0.94 for the anomaly class, 0.92 weighted).
+
+**Stack:** Python · TensorFlow / Keras · scikit-learn · Flask · SQLite · IoT (BME280)
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/UlisesPe22/NLP_Topic_Extraction"><img src="assets/nlp-pipelines-comparison.png" alt="SBERT + UMAP vs TF-IDF + LSA vector spaces"></a>
+<br><b>→ View code on GitHub</b><br><sub>Same complaints, two vector spaces</sub>
+</td>
+<td width="50%" valign="top">
+<b>Problem:</b> ~6,000 citizen complaints about public services, with no labels. What are people actually complaining about?
+<br><br>
+<b>Solution:</b> Two unsupervised pipelines built side by side to discover the topics and to compare a modern semantic approach against a classic one:
+<ul>
+<li><b>Pipeline A:</b> SBERT embeddings (768 dims) → UMAP to 20 dims (chosen with an elbow test) → HDBSCAN, tuned with a sensitivity analysis on its parameters</li>
+<li><b>Pipeline B:</b> TF-IDF → LSA (300 components) → K-Means</li>
+<li><b>Topic labels:</b> C-TF-IDF and KeyBERT on every cluster</li>
+<li><b>Robustness:</b> K-Means re-run with 5 random seeds to check the topics are reproducible</li>
+</ul>
+</td>
+</tr>
+</table>
+
+### NLP topic discovery: civic complaints
+**Result:** Pipeline A found 5 clean topics (stray dogs, street lighting, garbage dumping, sewage & drainage, damaged roads) with only 2% noise and a silhouette score of 0.58, versus 0.04 for Pipeline B. Pipeline B still recovers the same topics on every seed, but its vector space has no real cluster structure.
+
+**Stack:** Python · Sentence-Transformers (SBERT) · UMAP · HDBSCAN · scikit-learn · KeyBERT · Jupyter
