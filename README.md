@@ -1,5 +1,5 @@
 # Hi, I'm Ulises — AI & Data Engineer
-📍 Spain · Native Sanish · C2 English (Bilingual) · German B1 (Goethe Certificate) · www.linkedin.com/in/ulises-pérez-espinosa-6a0aa7252 · perez.ulisesernesto@gmial.com
+📍 Spain · Native Sanish · C2 English (Bilingual) · German B1 (Goethe Certificate) · perez.ulisesernesto@gmial.com
 ---
 
 ## Featured projects
