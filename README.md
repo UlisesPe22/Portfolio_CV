@@ -9,24 +9,16 @@
 
 ## 1. Agentic Systems
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://youtu.be/vVzuVpTKBU4"><img src="assets/agents-phone.png" alt="Multi-agent system managed from a phone"></a>
-<br><b>▶ Multi-agent system on Google Cloud</b>
-</td>
-<td width="50%" valign="top">
-<b>Problem:</b> Users report incidents across four internal business systems. Diagnosing each one meant digging through code and databases by hand.
-<br><br>
-<b>Solution:</b> Claude Code agents on a Google Cloud VM with access to the systems' codebase and business databases. They triage and diagnose incidents, and the whole system is operated from a phone.
-<ul>
-<li><b>Read-only safety hook:</b> agents query production data but can never write to it</li>
-<li>Private access over Tailscale VPN, no public ports</li>
-<li>VM started and stopped on demand to control cost</li>
-</ul>
-</td>
-</tr>
-</table>
+<a href="https://youtu.be/vVzuVpTKBU4"><img src="assets/agents-phone.png" alt="Multi-agent system demo" width="70%"></a>
+
+**▶ [Multi-agent system on Google Cloud](https://youtu.be/vVzuVpTKBU4)**
+
+**Problem:** Users report incidents across four internal business systems. Diagnosing each one meant digging through code and databases by hand.
+
+**Solution:** Claude Code agents on a Google Cloud VM with access to the systems' codebase and business databases. They triage and diagnose incidents, and the whole system is operated from a phone.
+- **Read-only safety hook:** agents query production data but can never write to it
+- Private access over Tailscale VPN, no public ports
+- VM started and stopped on demand to control cost
 
 **Also built at work:** a multi-agent pipeline (analyst → executor → reviewer) that ports modules between systems, saving hours of repetitive work on every migration.
 
@@ -69,7 +61,7 @@
 - **Reconciliation:** serial numbers are matched against existing records, with edit-distance correction for small reading errors
 - **Load:** validated data goes into PostgreSQL with a full audit log
 
-**Result:** 300+ documents a month processed with no manual typing · 40+ hours of data entry saved · paid units now reconciled against invoices.
+**Result:**  40+ hours of data entry saved
 
 **Stack:** Python · Gemini · pdfplumber · OpenCV · n8n · PostgreSQL · Regex · Docker
 
@@ -109,25 +101,17 @@ Upload a photo or scan, and get back a digital copy that preserves the original 
 
 ## 4. Data Engineering
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://youtu.be/DJYJvds4Vho"><img src="assets/etl-web-scraping.png" alt="ETL pipeline with web scraping"></a>
-<br><b>▶ ETL pipeline with web scraping</b>
-</td>
-<td width="50%" valign="top">
-<b>Problem:</b> Deals on a fast-moving online marketplace are gone within minutes. Checking by hand doesn't scale.
-<br><br>
-<b>Solution:</b> A 24/7 Python ETL pipeline:
-<ul>
-<li><b>Extract:</b> concurrent scraping with rate limiting, session reuse and retry with backoff</li>
-<li><b>Transform:</b> parsing, cleaning and deduplication; stale listings dropped</li>
-<li><b>Validate:</b> custom filter rules</li>
-<li><b>Load:</b> SQL database that keeps state between runs, plus instant Telegram alerts</li>
-</ul>
-</td>
-</tr>
-</table>
+<a href="https://youtu.be/DJYJvds4Vho"><img src="assets/etl-web-scraping.png" alt="ETL pipeline with web scraping" width="70%"></a>
+
+**▶ [ETL pipeline with web scraping](https://youtu.be/DJYJvds4Vho)**
+
+**Problem:** Deals on a fast-moving online marketplace are gone within minutes. Checking by hand doesn't scale.
+
+**Solution:** A 24/7 Python ETL pipeline:
+- **Extract:** concurrent scraping with rate limiting, session reuse and retry with backoff
+- **Transform:** parsing, cleaning and deduplication; stale listings dropped
+- **Validate:** custom filter rules
+- **Load:** SQL database that keeps state between runs, plus instant Telegram alerts
 
 **Stack:** Python · SQL · SQLite · Telegram Bot API · pytest
 
