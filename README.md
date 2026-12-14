@@ -145,27 +145,19 @@ Upload a photo or scan, and get back a digital copy that preserves the original 
 
 **Stack:** Python · TensorFlow / Keras · scikit-learn · Flask · SQLite · IoT (BME280)
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/UlisesPe22/NLP_Topic_Extraction"><img src="assets/nlp-pipelines-comparison.png" alt="SBERT + UMAP vs TF-IDF + LSA vector spaces"></a>
-<br><b>→ View code on GitHub</b><br><sub>Same complaints, two vector spaces</sub>
-</td>
-<td width="50%" valign="top">
-<b>Problem:</b> ~6,000 citizen complaints about public services, with no labels. What are people actually complaining about?
-<br><br>
-<b>Solution:</b> Two unsupervised pipelines built side by side to discover the topics and to compare a modern semantic approach against a classic one:
-<ul>
-<li><b>Pipeline A:</b> SBERT embeddings (768 dims) → UMAP to 20 dims (chosen with an elbow test) → HDBSCAN, tuned with a sensitivity analysis on its parameters</li>
-<li><b>Pipeline B:</b> TF-IDF → LSA (300 components) → K-Means</li>
-<li><b>Topic labels:</b> C-TF-IDF and KeyBERT on every cluster</li>
-<li><b>Robustness:</b> K-Means re-run with 5 random seeds to check the topics are reproducible</li>
-</ul>
-</td>
-</tr>
-</table>
+<a href="https://github.com/UlisesPe22/NLP_Topic_Extraction"><img src="assets/nlp-pipelines-comparison.png" alt="SBERT + UMAP vs TF-IDF + LSA vector spaces" width="70%"></a>
+
+**→ [View code on GitHub](https://github.com/UlisesPe22/NLP_Topic_Extraction)** · <sub>Same complaints, two vector spaces</sub>
 
 ### NLP topic discovery: civic complaints
+**Problem:** ~6,000 citizen complaints about public services, with no labels. What are people actually complaining about?
+
+**Solution:** Two unsupervised pipelines built side by side to discover the topics and to compare a modern semantic approach against a classic one:
+- **Pipeline A:** SBERT embeddings (768 dims) → UMAP to 20 dims (chosen with an elbow test) → HDBSCAN, tuned with a sensitivity analysis on its parameters
+- **Pipeline B:** TF-IDF → LSA (300 components) → K-Means
+- **Topic labels:** C-TF-IDF and KeyBERT on every cluster
+- **Robustness:** K-Means re-run with 5 random seeds to check the topics are reproducible
+
 **Result:** Pipeline A found 5 clean topics (stray dogs, street lighting, garbage dumping, sewage & drainage, damaged roads) with only 2% noise and a silhouette score of 0.58, versus 0.04 for Pipeline B. Pipeline B still recovers the same topics on every seed, but its vector space has no real cluster structure.
 
 **Stack:** Python · Sentence-Transformers (SBERT) · UMAP · HDBSCAN · scikit-learn · KeyBERT · Jupyter
