@@ -51,7 +51,7 @@
 </tr>
 </table>
 
-### Inventory automation for a motorcycle dealership group (in production)
+### Inventory automation for a motorcycle dealership group
 **Problem:** One person kept the inventory up to date by typing purchase orders, order confirmations and delivery notes into Excel. Paid units couldn't be reliably matched to the distributor's invoices.
 
 **Solution:** An Intelligent Document Processing pipeline. Staff upload the document, and each motorcycle moves through its lifecycle automatically (purchased → incoming → in stock → sold).
